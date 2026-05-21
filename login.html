@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate Login | GlobeTrek Pathways Client Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet font">
+  <link href="style.css" rel="stylesheet">
+  <link href="responsive.css" rel="stylesheet">
+</head>
+<body class="d-flex align-items-center justify-content-center" style="min-height: 100vh; background: radial-gradient(circle at center, rgba(30,58,138,0.06), var(--theme-bg));">
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-8 col-lg-5">
+        
+        <!-- Brand centered header -->
+        <div class="text-center mb-4">
+          <a class="brand-text text-decoration-none d-block font-display" href="index.html">
+            <span class="brand-gold d-block fs-3"><i class="bi bi-globe2"></i> GLOBETREK</span> PATHWAYS PORTAL
+          </a>
+        </div>
+
+        <div class="glass-luxury-card p-4">
+          <h3 class="fw-bold mb-1 text-center font-accent">Access Portal login</h3>
+          <p class="text-muted text-center small mb-4">Review immigration tracking, submit payments, and connect with officers.</p>
+
+          <form id="portalLoginForm" action="login.php" method="POST" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Verified Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+                <input type="email" name="email" id="loginEmailInput" class="form-control custom-luxury-input border-start-0" placeholder="e.g. juan@gmail.com" required>
+                <div class="invalid-feedback">Account email is mandatory.</div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex justify-content-between">
+                <label class="form-label small fw-bold">Account Access Password</label>
+                <a href="#" class="small text-warning text-decoration-none">Reset Password?</a>
+              </div>
+              <div class="input-group">
+                <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-shield-lock"></i></span>
+                <input type="password" name="password" id="loginPassInput" class="form-control custom-luxury-input border-start-0" placeholder="Password123" required>
+                <div class="invalid-feedback">Password is mandatory.</div>
+              </div>
+            </div>
+
+            <button type="submit" class="gold-btn btn w-full py-3" id="btnLoginSubmit">
+              Access Dashboard <i class="bi bi-box-arrow-in-right ms-2"></i>
+            </button>
+          </form>
+
+          <div class="alert alert-danger mt-3 d-none" id="loginErrorFeedback">
+            <i class="bi bi-exclamation-triangle-fill"></i> Credentials unmatched. Attempt again or select shortcuts below.
+          </div>
+
+          <!-- Interactive Fast Simulation Shortcuts Badge (Crucial for live preview of full admin & client features) -->
+          <div class="mt-4 pt-4 border-top border-light">
+            <p class="small text-muted text-center mb-3"><strong>Interactive Preview Shortcuts:</strong><br>Click a fast-login badge to auto-populate fields:</p>
+            <div class="d-grid gap-2">
+              <button class="btn btn-outline-primary btn-sm rounded-pill py-2" onclick="triggerFastLogin('client')">
+                <i class="bi bi-person-fill"></i> Client: <strong>juan@gmail.com</strong> (Juan)
+              </button>
+              <button class="btn btn-outline-info btn-sm rounded-pill py-2" onclick="triggerFastLogin('client_approved')">
+                <i class="bi bi-person-fill-check"></i> Client: <strong>maria@gmail.com</strong> (Maria)
+              </button>
+              <button class="btn btn-outline-dark btn-sm rounded-pill py-2" id="sim-admin-btn" onclick="triggerFastLogin('admin')">
+                <i class="bi bi-shield-fill-check text-warning"></i> Admin: <strong>admin@globetrek.ph</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 text-center">
+            <p class="small text-muted mb-0">Don't have an application register code yet?</p>
+            <a href="apply.html" class="small text-warning fw-bold text-decoration-none">File Online Placement Application <i class="bi bi-chevron-right text-small"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // Click shortcut handlers to prefill credentials
+    function triggerFastLogin(role) {
+      const emailField = document.getElementById('loginEmailInput');
+      const passField = document.getElementById('loginPassInput');
+      
+      if (role === 'admin') {
+        emailField.value = 'admin@globetrek.ph';
+        passField.value = 'Password123';
+      } else if (role === 'client_approved') {
+        emailField.value = 'maria@gmail.com';
+        passField.value = 'Password123';
+      } else {
+        emailField.value = 'juan@gmail.com';
+        passField.value = 'Password123';
+      }
+    }
+
+    // Intercept submit to perform active redirect matching or dynamic fallbacks
+    jQuery('#portalLoginForm').on('submit', function(e) {
+      e.preventDefault();
+      
+      const form = this;
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+      }
+
+      const email = jQuery('#loginEmailInput').val().trim();
+      const pass = jQuery('#loginPassInput').val().trim();
+      
+      // Perform lookup on our App.js state engine
+      const userMatched = mockLogin(email, pass);
+
+      if (userMatched) {
+        jQuery('#loginErrorFeedback').addClass('d-none');
+        jQuery('#btnLoginSubmit').attr('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Signing in...');
+        
+        setTimeout(() => {
+          // Redirect inside the dashboard folder!
+          window.location.href = 'dashboard/index.html';
+        }, 800);
+      } else {
+        jQuery('#loginErrorFeedback').removeClass('d-none');
+      }
+    });
+  </script>
+</body>
+</html>

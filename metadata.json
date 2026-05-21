@@ -1,0 +1,6 @@
+{
+  "name": "Overseas Employment and Visa Assistance Portal",
+  "description": "A complete, premium web application and tracking system for overseas employment, visa, and travel processing services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

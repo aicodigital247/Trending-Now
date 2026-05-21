@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available International Job Placements | GlobeTrek Pathways</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet font">
+  <link href="style.css" rel="stylesheet">
+  <link href="responsive.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="luxury-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand brand-text" href="index.html">
+        <span class="brand-gold"><i class="bi bi-globe2 me-2"></i>GLOBE</span>TREK
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <div class="theme-slider-switch"><div class="theme-slider-dot"><i class="bi bi-sun"></i></div></div>
+        <a href="login.html" class="outline-gold-btn btn btn-sm px-3 d-none d-sm-inline-flex">Portal Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <div class="bg-light py-5">
+    <div class="container py-4 text-center">
+      <h1 class="display-5 fw-extrabold accent-gradient-text mb-2">Accredited Global Placements</h1>
+      <p class="text-muted max-w-sm mx-auto">Explore vetted direct hiring pipelines with competitive salaries in premium locations.</p>
+    </div>
+  </div>
+
+  <!-- Filtration Panel -->
+  <section class="py-4 border-bottom border-light">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <!-- Search query -->
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" id="jobSearchQuery" class="form-control custom-luxury-input border-start-0" placeholder="Search occupation name...">
+          </div>
+        </div>
+
+        <!-- Country Filter -->
+        <div class="col-sm-6 col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-flag"></i></span>
+            <select class="form-select custom-luxury-input border-start-0" id="jobCountrySelector">
+              <option value="all" selected>All Countries</option>
+              <option value="Canada">Canada</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="United States">United States</option>
+              <option value="Australia">Australia</option>
+              <option value="Dubai">Dubai</option>
+              <option value="Kuwait">Kuwait</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="col-sm-6 col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-tag animate-scale"></i></span>
+            <select class="form-select custom-luxury-input border-start-0" id="jobCategorySelector">
+              <option value="all" selected>All Job Sectors</option>
+              <option value="Healthcare">Healthcare Assistance</option>
+              <option value="Skilled Trades">Skilled Labor / Welder / Driver</option>
+              <option value="Hospitality">Tourism & Guest Services</option>
+              <option value="Technology">Software & Systems Admin</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Job Listings Board -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4" id="internationalJobsContainer">
+        <!-- Job 1 -->
+        <div class="col-md-6 col-lg-4 job-listing-card-item" data-title="Registered General Nurse" data-country="United Kingdom" data-category="Healthcare">
+          <div class="glass-luxury-card h-100 d-flex flex-direction-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge bg-primary px-3 py-2 rounded-pill font-accent">United Kingdom</span>
+                <span class="text-success small fw-bold font-accent"><i class="bi bi-wallet2 me-1"></i> £3.5K/mo</span>
+              </div>
+              <h4 class="fw-bold mb-2">Registered General Nurse</h4>
+              <p class="text-muted small">NHS London Hospital Trust matches experienced nurses. Family relocation allowances included.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-light d-flex justify-content-between align-items-center">
+              <span class="small text-muted font-mono"><i class="bi bi-person-check me-1"></i> 15 slots open</span>
+              <button class="outline-gold-btn btn btn-sm py-2 px-3" onclick="openJobDetailsModal(1)">Inspect details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="col-md-6 col-lg-4 job-listing-card-item" data-title="Heavy Equipment Operator" data-country="Canada" data-category="Skilled Trades">
+          <div class="glass-luxury-card h-100 d-flex flex-direction-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge bg-danger px-3 py-2 rounded-pill font-accent">Canada</span>
+                <span class="text-success small fw-bold font-accent"><i class="bi bi-wallet2 me-1"></i> CAD $4.8K/mo</span>
+              </div>
+              <h4 class="fw-bold mb-2">Heavy Equipment Operator</h4>
+              <p class="text-muted small">Alberta infrastructure firms now hiring operators. Immediate LMIA lock steps.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-light d-flex justify-content-between align-items-center">
+              <span class="small text-muted font-mono"><i class="bi bi-person-check me-1"></i> 10 slots open</span>
+              <button class="outline-gold-btn btn btn-sm py-2 px-3" onclick="openJobDetailsModal(2)">Inspect details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="col-md-6 col-lg-4 job-listing-card-item" data-title="Hospitality Guest Relations Associate" data-country="Dubai" data-category="Hospitality">
+          <div class="glass-luxury-card h-100 d-flex flex-direction-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge bg-info text-dark px-3 py-2 rounded-pill font-accent">Dubai (UAE)</span>
+                <span class="text-success small fw-bold font-accent"><i class="bi bi-wallet2 me-1"></i> AED 5.5K/mo</span>
+              </div>
+              <h4 class="fw-bold mb-2">Hospitality Guest Relations</h4>
+              <p class="text-muted small">Luxury hotel frontdesk positions at Palm Jumeirah. Shared dining and resort perks.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-light d-flex justify-content-between align-items-center">
+              <span class="small text-muted font-mono"><i class="bi bi-person-check me-1"></i> 20 slots open</span>
+              <button class="outline-gold-btn btn btn-sm py-2 px-3" onclick="openJobDetailsModal(3)">Inspect details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 4 -->
+        <div class="col-md-6 col-lg-4 job-listing-card-item" data-title="Structural Welder" data-country="Australia" data-category="Skilled Trades">
+          <div class="glass-luxury-card h-100 d-flex flex-direction-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge bg-success px-3 py-2 rounded-pill font-accent">Australia</span>
+                <span class="text-success small fw-bold font-accent"><i class="bi bi-wallet2 me-1"></i> AUD $6.0K/mo</span>
+              </div>
+              <h4 class="fw-bold mb-2">Structural Welder (Sub-Arc)</h4>
+              <p class="text-muted small">Western Australia heavy plates engineer firm hiring certified sub-arc welding leads.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-light d-flex justify-content-between align-items-center">
+              <span class="small text-muted font-mono"><i class="bi bi-person-check me-1"></i> 8 slots open</span>
+              <button class="outline-gold-btn btn btn-sm py-2 px-3" onclick="openJobDetailsModal(4)">Inspect details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 5 -->
+        <div class="col-md-6 col-lg-4 job-listing-card-item" data-title="IT Systems Administrator" data-country="United States" data-category="Technology">
+          <div class="glass-luxury-card h-100 d-flex flex-direction-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill font-accent">United States</span>
+                <span class="text-success small fw-bold font-accent"><i class="bi bi-wallet2 me-1"></i> USD $6.5K/mo</span>
+              </div>
+              <h4 class="fw-bold mb-2">IT Systems Administrator</h4>
+              <p class="text-muted small">Austin Tech agency is locking H-1B credentials sponsorships. Requires CCNA.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-light d-flex justify-content-between align-items-center">
+              <span class="small text-muted font-mono"><i class="bi bi-person-check me-1"></i> 5 slots open</span>
+              <button class="outline-gold-btn btn btn-sm py-2 px-3" onclick="openJobDetailsModal(5)">Inspect details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Job Details Modal -->
+  <div class="modal fade" id="specificJobDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-luxury-card p-4 border-0">
+        <div class="modal-header border-0 pb-0 justify-content-between align-items-center">
+          <h3 class="modal-title fw-bold font-accent h4 text-primary-navy" id="jobTitleModalField">Job Details</h3>
+          <button type="button" class="btn-close shadow-none border-0" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body py-4">
+          <div class="d-flex gap-2 flex-wrap mb-4">
+            <span class="badge bg-warning text-dark font-accent px-2 py-1" id="jobCountryModalField">Country</span>
+            <span class="badge bg-light text-dark font-accent px-2 py-1" id="jobCategoryModalField">Category</span>
+            <span class="badge bg-success text-white font-accent px-2 py-1" id="jobSalaryModalField">Salary</span>
+          </div>
+
+          <p class="small text-muted fw-bold text-uppercase mb-2">Duties & Description</p>
+          <p id="jobDescModalField" class="small mb-4 text-muted-80">Loading duties details...</p>
+
+          <p class="small text-muted fw-bold text-uppercase mb-2">Qualifications & Experience</p>
+          <div class="p-3 bg-light rounded border">
+            <ul class="mb-0 small text-muted" id="jobRequirementsContainer">
+              <li>Past verifiable history of 2+ years field experience.</li>
+              <li>Relevant certification credentials pre-vetted.</li>
+              <li>Ready passports with 18 month limits.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-footer border-0 p-0 d-grid">
+          <button type="button" class="gold-btn btn" id="modalBtnApplyNow">
+            Start express placement application <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Nav -->
+  <div class="mobile-app-navy-bar">
+    <a href="index.html" class="app-nav-button">
+      <i class="bi bi-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="jobs.html" class="app-nav-button active">
+      <i class="bi bi-briefcase"></i>
+      <span>Jobs</span>
+    </a>
+    <a href="apply.html" class="app-nav-button">
+      <i class="bi bi-file-earmark-person"></i>
+      <span>Apply</span>
+    </a>
+    <a href="visa-assistance.html" class="app-nav-button">
+      <i class="bi bi-file-text"></i>
+      <span>Visa</span>
+    </a>
+    <a href="login.html" class="app-nav-button">
+      <i class="bi bi-person-circle"></i>
+      <span>Portal</span>
+    </a>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    let activeModalJobId = null;
+
+    // Open detail popup and inject parameters dynamically
+    function openJobDetailsModal(id) {
+      const jobs = JSON.parse(localStorage.getItem('gt_jobs') || '[]');
+      const match = jobs.find(j => j.id === id);
+      if (!match) return;
+
+      activeModalJobId = id;
+
+      jQuery('#jobTitleModalField').text(match.title);
+      jQuery('#jobCountryModalField').html(`<i class="bi bi-flag"></i> ${match.country}`);
+      jQuery('#jobCategoryModalField').html(`<i class="bi bi-tag"></i> ${match.category}`);
+      jQuery('#jobSalaryModalField').html(`<i class="bi bi-wallet2"></i> ${match.salary}`);
+      jQuery('#jobDescModalField').text(match.desc);
+
+      const requirementsMap = {
+        1: ['Overall NMC assessment status registered.', 'At least 1-2 years acute ward nursing.', 'IELTS 7.0 / OET grade B minimum.'],
+        2: ['Verifiable excavator operation logs.', 'Valid local heavy utility driver license.', 'Over 3 years field excavator tasks.'],
+        3: ['Fluent verbal English skill levels.', 'Aesthetic presence with airline support pedigree.', 'Pleasant customer greeting background.'],
+        4: ['High level AS/NZS welding certifications.', 'Experienced plate structural integrations.', 'Ability to operate underwater arc welding units.'],
+        5: ['CompSci / IT degree certifications.', 'Cisco CCNA or Microsoft active directory licenses.', 'Proven system migration records in high scale setups.']
+      };
+
+      let liHtml = '';
+      const list = requirementsMap[id] || ['Valid credential certificates.', 'Passport matching valid limits.', '2+ years background clearances.'];
+      list.forEach(req => {
+        liHtml += `<li><i class="bi bi-check text-success me-1"></i> ${req}</li>`;
+      });
+      jQuery('#jobRequirementsContainer').html(liHtml);
+
+      const bsModal = new bootstrap.Modal(document.getElementById('specificJobDetailModal'));
+      bsModal.show();
+    }
+
+    // Auto pass country & category parameters forward when "Apply" is triggered
+    jQuery('#modalBtnApplyNow').on('click', function() {
+      if (activeModalJobId) {
+        // Redir to apply.html?job_id=X
+        window.location.href = `apply.html?job_id=${activeModalJobId}`;
+      } else {
+        window.location.href = 'apply.html';
+      }
+    });
+
+    // Handle incoming URL country filters from HP clicks (e.g. jobs.html?country=Canada)
+    const urlParams = new URLSearchParams(window.location.search);
+    const filterCountry = urlParams.get('country');
+    const filterJobId = urlParams.get('job_id');
+    
+    if (filterCountry) {
+      setTimeout(() => {
+        const selector = document.getElementById('jobCountrySelector');
+        if (selector) {
+          selector.value = filterCountry;
+          selector.dispatchEvent(new Event('change'));
+        }
+      }, 100);
+    }
+
+    if (filterJobId) {
+      setTimeout(() => {
+        openJobDetailsModal(parseInt(filterJobId, 10));
+      }, 200);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+/* 
+=========================================================
+  GlobeTrek Pathways - Creative Responsive Layouts CSS
+  Dedicated media queries for a clean app-like handheld feel
+=========================================================
+*/
+
+/* Small and Mid-size Phones */
+@media (max-width: 768px) {
+  /* Dynamic spacing triggers */
+  .hero-container {
+    min-height: 70vh;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  
+  .luxury-navbar {
+    padding: 10px 0;
+  }
+
+  /* Structural adjustment for timeline to be unified on single column on mobile */
+  .timeline-track::before {
+    left: 20px;
+  }
+
+  .timeline-dot {
+    left: 20px;
+    transform: none;
+    width: 38px;
+    height: 38px;
+    font-size: 0.85rem;
+  }
+
+  .timeline-pane {
+    width: 100%;
+    float: none;
+    padding-left: 55px;
+    padding-right: 0;
+    text-align: left !important;
+  }
+
+  .timeline-step:nth-child(even) .timeline-pane {
+    float: none;
+    padding-left: 55px;
+    padding-right: 0;
+    text-align: left !important;
+  }
+
+  /* Force display of mobile bottom nav bar */
+  .mobile-app-navy-bar {
+    display: flex;
+  }
+
+  /* Prevent bottom items from being cut off by the navigation bar */
+  body {
+    padding-bottom: 75px !important;
+  }
+
+  /* Form spacing reductions to keep visual priority tight */
+  .glass-luxury-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  /* Make touch targets large and clickable */
+  .nav-link, .btn, .sidebar-nav-item, .app-nav-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Sidebar collapse layout for Admin/Client dashboards on mobile */
+  .dashboard-outer-container {
+    flex-direction: column;
+  }
+
+  .dashboard-sidebar-panel {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--glass-card-border);
+    padding: 15px;
+    flex-direction: row;
+    overflow-x: auto;
+    white-space: nowrap;
+    position: sticky;
+    top: 60px;
+  }
+
+  .dashboard-sidebar-panel .sidebar-nav-item {
+    margin-right: 10px;
+    margin-bottom: 0;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .dashboard-main-content {
+    padding: 20px 15px;
+  }
+
+  /* Stats numbers optimization to prevent overflowing */
+  .stat-number-text {
+    font-size: 2.22rem;
+  }
+  
+  /* Tables horizontally scrollable for easy read */
+  .table-responsive {
+    border: none;
+    margin-bottom: 0;
+  }
+}
+
+/* Medium Tablets or iPads */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .dashboard-sidebar-panel {
+    width: 220px;
+    padding: 20px 10px;
+  }
+  
+  .dashboard-sidebar-panel .sidebar-nav-item {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Wide screen layouts safety limits */
+@media (min-width: 1400px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl {
+    max-width: 1300px;
+  }
+}

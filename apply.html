@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Visa and Placement Application | GlobeTrek Pathways</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet font">
+  <link href="style.css" rel="stylesheet">
+  <link href="responsive.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <nav class="luxury-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand brand-text" href="index.html">
+        <span class="brand-gold"><i class="bi bi-globe2 me-2"></i>GLOBE</span>TREK
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <div class="theme-slider-switch"><div class="theme-slider-dot"><i class="bi bi-sun"></i></div></div>
+        <a href="login.html" class="outline-gold-btn btn btn-sm px-3 d-none d-sm-inline-flex"><i class="bi bi-person-lock me-2"></i>Portal</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Application Container -->
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        
+        <!-- Multi-Step Progress Tracker Bar -->
+        <div class="glass-luxury-card mb-4 py-3 px-4">
+          <div class="d-flex justify-content-between align-items-center position-relative">
+            <!-- Background Progress Line -->
+            <div class="position-absolute w-100 bg-secondary" style="height: 3px; top: 50%; left: 0; transform: translateY(-50%); z-index: 1; opacity: 0.15;"></div>
+            <!-- Active Fill Line -->
+            <div class="position-absolute bg-warning" id="activeFormProgressLine" style="height: 3px; top: 50%; left: 0; transform: translateY(-50%); z-index: 2; width: 0%; transition: var(--transition-smooth);"></div>
+            
+            <div class="position-relative z-3 text-center form-step-node active" data-step="1">
+              <span class="badge bg-warning text-dark rounded-circle p-2 fs-6" style="width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center;">1</span>
+              <p class="small text-muted mb-0 mt-1 fw-bold d-none d-sm-block">Account Setup</p>
+            </div>
+            
+            <div class="position-relative z-3 text-center form-step-node" data-step="2">
+              <span class="badge bg-secondary text-white rounded-circle p-2 fs-6" id="badgeStep2" style="width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center;">2</span>
+              <p class="small text-muted mb-0 mt-1 fw-bold d-none d-sm-block">Details & Target</p>
+            </div>
+            
+            <div class="position-relative z-3 text-center form-step-node" data-step="3">
+              <span class="badge bg-secondary text-white rounded-circle p-2 fs-6" id="badgeStep3" style="width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center;">3</span>
+              <p class="small text-muted mb-0 mt-1 fw-bold d-none d-sm-block">Documents Upload</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forms Form Card -->
+        <form id="visaglobeApplyForm" action="apply.php" method="POST" enctype="multipart/form-data" class="glass-luxury-card needs-validation" novalidate>
+          
+          <!-- STEP 1: Client Account Configuration -->
+          <div class="form-section-panel" id="formStepPanel1">
+            <h3 class="fw-bold mb-3"><i class="bi bi-person-fill-gear text-warning me-2"></i>Step 1: Create Account</h3>
+            <p class="text-muted small mb-4">Set up your private security login profile. You will use this email and password combination to log into your dashboard to view visa progress updates.</p>
+            
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Full Legal Name (Matching Passport)</label>
+              <input type="text" name="full_name" class="form-control custom-luxury-input" placeholder="e.g. Juan Perez Dela Cruz" required>
+              <div class="invalid-feedback">Full legal name is required.</div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Gmail / Email Address</label>
+                <input type="email" name="email" class="form-control custom-luxury-input" placeholder="e.g. juan.delacruz@gmail.com" required>
+                <div class="invalid-feedback">A valid email address is required.</div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Mobile Phone Contact</label>
+                <input type="tel" name="phone" class="form-control custom-luxury-input" placeholder="e.g. +639171234567" required>
+                <div class="invalid-feedback">Contact number is required.</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Account Access Password</label>
+                <input type="password" name="password" class="form-control custom-luxury-input" placeholder="At least 6 characters" minlength="6" required>
+                <div class="invalid-feedback">Password must be at least 6 characters.</div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Confirm Account Password</label>
+                <input type="password" id="confirm_password" class="form-control custom-luxury-input" placeholder="Repeat access password" required>
+                <div class="invalid-feedback">Passwords must match identically.</div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+              <button type="button" class="gold-btn btn" onclick="changeStep(1, 2)">
+                Continue step 2 <i class="bi text-small bi-chevron-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Application Details and Job/Country Target -->
+          <div class="form-section-panel d-none" id="formStepPanel2">
+            <h3 class="fw-bold mb-3"><i class="bi bi-briefcase-fill text-warning me-2"></i>Step 2: Deployment Goals</h3>
+            <p class="text-muted small mb-4">Declare your current passport number, designated country, and preferred sector to accelerate profiling.</p>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Passport Identification Number</label>
+                <input type="text" name="passport_no" class="form-control custom-luxury-input text-uppercase" placeholder="e.g. P1234567B" required>
+                <div class="invalid-feedback">Passport identification is mandatory.</div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Target Migration Destination</label>
+                <select name="country" class="form-select custom-luxury-input" required id="applyCountrySelector">
+                  <option value="" disabled selected>-- Select Target Country --</option>
+                  <option value="Canada">Canada (Provincial Nominee)</option>
+                  <option value="United Kingdom">United Kingdom (NHS Specialist)</option>
+                  <option value="Australia">Australia (Subclass 482)</option>
+                  <option value="United States">United States (H-1B / EB-3)</option>
+                  <option value="Dubai">Dubai UAE (Luxury Hospitality)</option>
+                  <option value="Kuwait">Kuwait (Medical Staff)</option>
+                </select>
+                <div class="invalid-feedback">Please select an overseas destination.</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Visa Category Option</label>
+                <select name="visa_category" class="form-select custom-luxury-input" required>
+                  <option value="Work Visa" selected>Permanent Work Visa</option>
+                  <option value="Skilled Worker Visa">Skilled Worker Visa Program</option>
+                  <option value="Student Pathway">Student Transition Pathway</option>
+                  <option value="Family Sponsorship">Relative / Family Sponsorship</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Accredited Job Placement</label>
+                <select name="job_id" class="form-select custom-luxury-input" id="applyJobSelector">
+                  <!-- Generated based on country asynchronously in JS -->
+                </select>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <button type="button" class="outline-gold-btn btn" onclick="changeStep(2, 1)">
+                <i class="bi bi-chevron-left me-1"></i> Back
+              </button>
+              <button type="button" class="gold-btn btn" onclick="changeStep(2, 3)">
+                Continue step 3 <i class="bi bi-chevron-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Secure Document Scans & PDF CV/Passport upload -->
+          <div class="form-section-panel d-none" id="formStepPanel3">
+            <h3 class="fw-bold mb-3"><i class="bi bi-cloud-arrow-up-fill text-warning me-2"></i>Step 3: Document Attachments</h3>
+            <p class="text-muted small mb-4">Please submit safe scannings of your valid Passport page and curriculum vitae (PDF format supported).</p>
+
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <div class="p-3 border rounded bg-light">
+                  <label class="form-label small fw-bold d-block"><i class="bi bi-image text-danger me-1"></i>Passport Photo Page (.jpg, .png)</label>
+                  <input type="file" name="passport_scan" id="passportScanInput" class="form-control" accept="image/*" required>
+                  <div class="invalid-feedback">Passport scanning attachment is required.</div>
+                  <div class="mt-2 text-center" id="passportPreviewContainer" style="display:none;">
+                    <span class="small text-muted d-block mb-1">Image Preview:</span>
+                    <img id="passportImgPreview" src="#" class="img-thumbnail" style="max-height: 120px;" alt="Passport page snapshot">
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <div class="p-3 border rounded bg-light">
+                  <label class="form-label small fw-bold d-block"><i class="bi bi-file-earmark-pdf text-danger me-1"></i>Formal CV / Resume (.pdf, .doc)</label>
+                  <input type="file" name="cv_scan" id="cvFileInput" class="form-control" accept=".pdf,.doc,.docx" required>
+                  <div class="invalid-feedback">Curriculum vitae attachment is required.</div>
+                  <div class="mt-2 text-center" id="cvCheckIcon" style="display:none;">
+                    <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i> File selected successfully</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="legalCertificationCheck" required>
+              <label class="form-check-label small text-muted" for="legalCertificationCheck">
+                I hereby authorize GlobeTrek Pathways to process my submitted documents for POEA verification and embassy vetting. All details provided are authentic.
+              </label>
+              <div class="invalid-feedback">You must agree to authorization statement prior to submission.</div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <button type="button" class="outline-gold-btn btn" onclick="changeStep(3, 2)">
+                <i class="bi bi-chevron-left me-1"></i> Back
+              </button>
+              <button type="submit" class="gold-btn btn" id="btnSubmitFormFinal">
+                Submit Complete Application <i class="bi bi-send-check ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Modal Overlay on Success -->
+  <div class="modal fade" id="applicationSuccessModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-luxury-card p-4 border-0 text-center">
+        <div class="text-success mb-3">
+          <i class="bi bi-check-circle-fill display-2"></i>
+        </div>
+        <h3 class="fw-bold font-accent mb-2">Application Received!</h3>
+        <p class="text-muted small">Congratulation! Your profile was securely created and filed. A notification has been queued for evaluation officer support.</p>
+        
+        <div class="p-3 my-4 bg-light border rounded text-start">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="small text-muted">Tracking Code:</span>
+            <strong class="font-accent text-primary-navy" id="newTrackingCodeVal">GT-2026-641920</strong>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="small text-muted">Access Username:</span>
+            <strong class="font-accent" id="newUsernameVal">juandelacruz@gmail.com</strong>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="small text-muted">Temporary Pass:</span>
+            <strong class="font-accent text-secondary-royal">Password123</strong>
+          </div>
+        </div>
+
+        <p class="text-warning small fw-bold mb-4"><i class="bi bi-exclamation-circle"></i> Save the tracking reference to fetch live updates.</p>
+        
+        <div class="d-grid gap-2">
+          <button class="gold-btn btn" id="btnSuccessOk">
+            Log directly into Dashboard <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Mobile Bottom Nav -->
+  <div class="mobile-app-navy-bar">
+    <a href="index.html" class="app-nav-button">
+      <i class="bi bi-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="jobs.html" class="app-nav-button">
+      <i class="bi bi-briefcase"></i>
+      <span>Jobs</span>
+    </a>
+    <a href="apply.html" class="app-nav-button active">
+      <i class="bi bi-file-earmark-person"></i>
+      <span>Apply</span>
+    </a>
+    <a href="visa-assistance.html" class="app-nav-button">
+      <i class="bi bi-file-text"></i>
+      <span>Visa</span>
+    </a>
+    <a href="login.html" class="app-nav-button">
+      <i class="bi bi-person-circle"></i>
+      <span>Portal</span>
+    </a>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // Handles progression stepper indicators
+    function changeStep(from, to) {
+      if (to > from) {
+        // Enforce validation controls
+        const formPanel = document.querySelector(`#formStepPanel${from}`);
+        const inputs = formPanel.querySelectorAll('input, select');
+        let valid = true;
+        inputs.forEach(input => {
+          if (!input.checkValidity()) {
+            input.classList.add('is-invalid');
+            valid = false;
+          } else {
+            input.classList.remove('is-invalid');
+          }
+        });
+        
+        // Match specific passwords constraint
+        if (from === 1) {
+          const pass = formPanel.querySelector('input[name="password"]').value;
+          const confirm = formPanel.querySelector('#confirm_password').value;
+          if (pass !== confirm) {
+            formPanel.querySelector('#confirm_password').classList.add('is-invalid');
+            valid = false;
+          }
+        }
+        
+        if (!valid) return;
+      }
+
+      // Progress bar percentage trigger
+      let widthPrg = 0;
+      if (to === 2) widthPrg = 50;
+      if (to === 3) widthPrg = 100;
+
+      jQuery('#activeFormProgressLine').css('width', `${widthPrg}%`);
+      
+      // Node highlighting
+      const nodes = document.querySelectorAll('.form-step-node');
+      nodes.forEach(node => {
+        const stepNum = parseInt(node.getAttribute('data-step'), 10);
+        const badge = node.querySelector('.badge');
+        if (stepNum === to) {
+          node.classList.add('active');
+          badge.classList.remove('bg-secondary');
+          badge.classList.add('bg-warning', 'text-dark');
+        } else if (stepNum < to) {
+          node.classList.add('active');
+          badge.classList.remove('bg-secondary', 'bg-warning', 'text-dark');
+          badge.classList.add('bg-success', 'text-white');
+        } else {
+          node.classList.remove('active');
+          badge.classList.remove('bg-warning', 'bg-success', 'text-white', 'text-dark');
+          badge.classList.add('bg-secondary');
+        }
+      });
+
+      // Panel visual togglers
+      jQuery('.form-section-panel').addClass('d-none');
+      jQuery(`#formStepPanel${to}`).removeClass('d-none');
+    }
+
+    // Dyn populate jobs select option on target country shift
+    jQuery('#applyCountrySelector').on('change', function() {
+      const country = jQuery(this).val();
+      const jobs = JSON.parse(localStorage.getItem('gt_jobs') || '[]');
+      const filtered = jobs.filter(j => j.country === country);
+      
+      let html = '<option value="" disabled selected>-- Choose Job Alignment --</option>';
+      filtered.forEach(j => {
+        html += `<option value="${j.id}">${j.title} (${j.salary})</option>`;
+      });
+      jQuery('#applyJobSelector').html(html);
+    });
+
+    // Passport scanning preview trigger on upload
+    document.getElementById('passportScanInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          document.getElementById('passportImgPreview').setAttribute('src', event.target.result);
+          document.getElementById('passportPreviewContainer').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // CV checkbox trigger visual on select
+    document.getElementById('cvFileInput').addEventListener('change', function(e) {
+      if (e.target.files[0]) {
+        document.getElementById('cvCheckIcon').style.display = 'block';
+      }
+    });
+
+    // Intercept form submissions securely and simulate Local Mock insertion
+    jQuery('#visaglobeApplyForm').on('submit', function(e) {
+      e.preventDefault();
+      
+      const form = this;
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+      }
+
+      // Capture model values
+      const fullName = form.querySelector('input[name="full_name"]').value;
+      const email = form.querySelector('input[name="email"]').value;
+      const pass = form.querySelector('input[name="password"]').value;
+      const phone = form.querySelector('input[name="phone"]').value;
+      const pNo = form.querySelector('input[name="passport_no"]').value;
+      const country = form.querySelector('select[name="country"]').value;
+      const vCat = form.querySelector('select[name="visa_category"]').value;
+      const jobIdx = form.querySelector('select[name="job_id"]').value;
+
+      // Local mock objects configurations
+      const currentUsers = JSON.parse(localStorage.getItem('gt_users') || '[]');
+      const currentApps = JSON.parse(localStorage.getItem('gt_applications') || '[]');
+
+      // 1. Create a User entry
+      const newUserId = currentUsers.length + 1;
+      const newUser = {
+        id: newUserId,
+        name: fullName,
+        email: email,
+        password: pass,
+        role: 'client',
+        phone: phone
+      };
+      
+      // 2. Clear out if email occupies
+      const matched = currentUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
+      if (matched) {
+        alert("The designated email is already registered in our system. Try logging in.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Generate secure tracking number
+      const trackNo = generateLocalTracking();
+
+      // Create applications entry
+      const newApp = {
+        id: currentApps.length + 1,
+        user_id: newUserId,
+        tracking_number: trackNo,
+        job_id: jobIdx ? parseInt(jobIdx, 10) : null,
+        country: country,
+        visa_category: vCat,
+        status: 'Pending',
+        passport_no: pNo,
+        current_step: 1,
+        step_name: 'Application Submitted',
+        step_description: 'Your digital documents are locked in database. Officer analysis queued.',
+        submission_date: new Date().toISOString().split('T')[0],
+        payments: []
+      };
+
+      currentUsers.push(newUser);
+      currentApps.push(newApp);
+
+      localStorage.setItem('gt_users', JSON.stringify(currentUsers));
+      localStorage.setItem('gt_applications', JSON.stringify(currentApps));
+
+      // Propagate visual success triggers
+      jQuery('#newTrackingCodeVal').text(trackNo);
+      jQuery('#newUsernameVal').text(email);
+
+      // Programmatically sign user in locally to smooth success session transition
+      sessionStorage.setItem('gt_current_user', JSON.stringify(newUser));
+
+      // Trigger standard modal showcase
+      const successModal = new bootstrap.Modal(document.getElementById('applicationSuccessModal'));
+      successModal.show();
+    });
+
+    // Button success trigger redirect
+    jQuery('#btnSuccessOk').on('click', function() {
+      // Direct into client dashboard
+      window.location.href = 'dashboard/index.html';
+    });
+  </script>
+</body>
+</html>

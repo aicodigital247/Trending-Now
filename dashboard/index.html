@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate CRM Portal Overview | GlobeTrek Pathways</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet font">
+  <link href="../style.css" rel="stylesheet">
+  <link href="../responsive.css" rel="stylesheet">
+  
+  <style>
+    /* Scope local refinements for professional table displays */
+    .metric-bubble-card {
+      border-left: 5px solid var(--accent-gold);
+    }
+    .badge-status-pending { background-color: rgba(245, 158, 11, 0.15); color: #D97706; }
+    .badge-status-reviewing { background-color: rgba(59, 130, 246, 0.15); color: #2563EB; }
+    .badge-status-doc { background-color: rgba(147, 51, 234, 0.15); color: #7C3AED; }
+    .badge-status-approved { background-color: rgba(37, 211, 102, 0.15); color: #166534; }
+    .badge-status-rejected { background-color: rgba(239, 68, 68, 0.15); color: #991B1B; }
+  </style>
+</head>
+<body class="bg-light">
+
+  <!-- Minimal Dashboard Header Navbar -->
+  <nav class="luxury-navbar navbar navbar-expand-lg bg-white border-bottom shadow-none py-2 shrink-navbar">
+    <div class="container-fluid px-md-5">
+      <a class="navbar-brand brand-text fs-4" href="../index.html">
+        <span class="brand-gold"><i class="bi bi-globe2 me-2"></i>GLOBE</span>TREK <span class="badge bg-warning text-dark fs-8 font-accent">CRM v1.2</span>
+      </a>
+      
+      <div class="d-flex align-items-center gap-3 ms-auto">
+        <!-- Theme Toggle -->
+        <div class="theme-slider-switch" title="Toggle Light/Dark Theme">
+          <div class="theme-slider-dot"><i class="bi bi-sun"></i></div>
+        </div>
+        
+        <!-- User Welcome Coordinates Badge -->
+        <div class="dropdown">
+          <button class="btn btn-outline-dark btn-sm rounded-pill px-3 font-accent dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle me-1"></i> <span id="currentUserNameField">Representative</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end border shadow-sm">
+            <li><a class="dropdown-item text-danger fw-bold" href="#" id="memberLogoutTrigger"><i class="bi bi-box-arrow-right me-2"></i>Sign-Out Portal</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-outer-container">
+    
+    <!-- Sidebar Controls Menu -->
+    <aside class="dashboard-sidebar-panel">
+      <div class="mb-4 text-center d-none d-lg-block pb-3 border-bottom">
+        <div class="p-3 rounded-circle bg-light border d-inline-flex mx-auto mb-2 text-warning fs-3">
+          <i class="bi bi-shield-fill-check"></i>
+        </div>
+        <h6 class="fw-bold mb-0" id="sidebarRoleLabelText">Operations Center</h6>
+        <span class="small text-muted" id="sidebarMailLabelText">loading info...</span>
+      </div>
+
+      <nav class="nav flex-column gap-1">
+        <a class="sidebar-nav-item active" href="#" onclick="showDashboardTab('overview')">
+          <i class="bi bi-speedometer2 me-3"></i> Overview Hub
+        </a>
+        <a class="sidebar-nav-item" href="#" id="sidebarMenuAction1" onclick="showDashboardTab('applications')">
+          <i class="bi bi-file-earmark-person me-3"></i> Placements Files
+        </a>
+        <a class="sidebar-nav-item" href="#" id="sidebarMenuAction2" onclick="showDashboardTab('payments')">
+          <i class="bi bi-wallet2 me-3"></i> Payments Vetting
+        </a>
+        <a class="sidebar-nav-item" href="#" onclick="showDashboardTab('notifications')">
+          <i class="bi bi-bell me-3"></i> Notifications <span class="badge bg-danger ms-auto rounded-pill d-none" id="sidebarNotifBadge">2</span>
+        </a>
+      </nav>
+      
+      <div class="mt-auto pt-3 border-top text-center d-none d-lg-block">
+        <p class="small text-muted mb-0">Local Server Sandbox</p>
+        <span class="text-xs font-mono text-warning">EST: Live Vetting Active</span>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Body wrapper -->
+    <main class="dashboard-main-content">
+      
+      <!-- ==================== CLIENT SPECIFIC DASHBOARD VIEWS ==================== -->
+      <div id="clientDashboardMasterPanel" class="d-none">
+        
+        <!-- Interactive Case Progression Stepper Card -->
+        <h2 class="fw-bold fs-3 mb-1 font-display">Your Immigration Progression</h2>
+        <p class="text-muted small mb-4">Monitor real time visa sticker endorsements and POEA compliance step limits.</p>
+
+        <div class="glass-luxury-card mb-4">
+          <div class="row align-items-center">
+            <div class="col-lg-3 border-lg-end text-center py-3">
+              <span class="badge bg-primary px-3 py-1 font-accent rounded-pill mb-2" id="clientActiveCountryBadge">Canada Paths</span>
+              <h4 class="fw-bold mb-1" id="clientActiveJobText">Loading Job title...</h4>
+              <p class="small text-muted mb-2"><i class="bi bi-fingerprint"></i> Tracking Code: <strong class="text-dark" id="clientTrackingCodeVal">GT-2026-...</strong></p>
+              <span class="badge" id="clientActiveStatusBadge">Pending</span>
+            </div>
+            
+            <div class="col-lg-9 py-3 px-md-5">
+              <div class="tracking-stepper-line">
+                <div class="tracking-step-node completed" id="stepNodeId1">
+                  <div class="step-node-circle">1</div>
+                  <span class="small mt-1 text-muted d-none d-sm-block">Lodgement</span>
+                </div>
+                <div class="tracking-step-node" id="stepNodeId2">
+                  <div class="step-node-circle">2</div>
+                  <span class="small mt-1 text-muted d-none d-sm-block">Vetting</span>
+                </div>
+                <div class="tracking-step-node" id="stepNodeId3">
+                  <div class="step-node-circle">3</div>
+                  <span class="small mt-1 text-muted d-none d-sm-block">Sponsor</span>
+                </div>
+                <div class="tracking-step-node" id="stepNodeId4">
+                  <div class="step-node-circle">4</div>
+                  <span class="small mt-1 text-muted d-none d-sm-block">Embassy</span>
+                </div>
+                <div class="tracking-step-node" id="stepNodeId5">
+                  <div class="step-node-circle">5</div>
+                  <span class="small mt-1 text-muted d-none d-sm-block">Depart</span>
+                </div>
+              </div>
+
+              <!-- Active step logs -->
+              <div class="p-3 bg-light rounded border border-start border-4 border-warning mt-4">
+                <h6 class="fw-bold mb-1" id="clientStepHeaderVal">1. Basic Profiling Lodgement</h6>
+                <p id="clientStepDescVal" class="small text-muted mb-0">Your basic layout files are currently secured. Officer matching analysis queued.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document checklist & Payments Split sections -->
+        <div class="row g-4 mb-4">
+          <!-- Document status previewer -->
+          <div class="col-lg-6">
+            <div class="glass-luxury-card p-4 h-100 bg-white">
+              <h4 class="fw-bold mb-3 border-bottom pb-2"><i class="bi bi-folder-check text-warning me-2"></i>My Lodged Documents</h4>
+              
+              <div class="table-responsive">
+                <table class="table table-hover align-middle small text-center border">
+                  <thead>
+                    <tr class="table-dark">
+                      <th scope="col" class="text-start">Doc Type</th>
+                      <th scope="col">Status</th>
+                      <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="text-start fw-bold"><i class="bi bi-file-earmark-person me-2"></i>Passport bio page scan</td>
+                      <td><span class="badge bg-success">Approved</span></td>
+                      <td class="text-end"><button class="btn btn-outline-warning btn-xs py-1 px-2" onclick="alert('Viewing document preview')"><i class="bi bi-eye"></i></button></td>
+                    </tr>
+                    <tr>
+                      <td class="text-start fw-bold"><i class="bi bi-file-earmark-text me-2"></i>Curriculum Vitae / Resume</td>
+                      <td><span class="badge bg-warning">Pending Review</span></td>
+                      <td class="text-end"><span class="small text-muted">Vetting</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="mt-4 pt-3 border-top border-light">
+                <h6 class="fw-bold mb-2">Upload Auxiliary Document (e.g. NBI/Academic)</h6>
+                <div class="input-group">
+                  <select class="form-select custom-luxury-input" id="auxDocumentType">
+                    <option value="Resume" selected>Updated Resume</option>
+                    <option value="NBI Clearance">NBI Clearance Certificate</option>
+                    <option value="Medical Exam">DOH Medical Results</option>
+                    <option value="Other">Other Transcripts</option>
+                  </select>
+                  <input type="file" class="form-control" id="auxUploadFileInput">
+                  <button class="gold-btn btn text-small px-3" onclick="triggerAuxUploadMock()">Apply upload</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payments controller and logs -->
+          <div class="col-lg-6">
+            <div class="glass-luxury-card p-4 h-100 bg-white">
+              <h4 class="fw-bold mb-3 border-bottom pb-2"><i class="bi bi-wallet-fill text-warning me-2"></i>Transfers & Payment proof</h4>
+              
+              <div class="p-3 bg-light rounded mb-4" id="accountingMetricBox">
+                <div class="row text-center">
+                  <div class="col-6">
+                    <span class="small text-muted d-block">Verified Payments:</span>
+                    <strong class="font-accent text-success fs-5 text-uppercase" id="clientVerifiedPaymentsSum">PHP 0.00</strong>
+                  </div>
+                  <div class="col-6 border-start">
+                    <span class="small text-muted d-block">Vetting Auditing:</span>
+                    <strong class="font-accent text-warning fs-5 text-uppercase" id="clientPendingPaymentsSum">PHP 0.00</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Form Upload -->
+              <h6 class="fw-bold mb-2">Upload Bank Receipt Transfer Proof</h6>
+              <div class="row g-2">
+                <div class="col-6">
+                  <input type="number" id="payAmountVal" class="form-control custom-luxury-input text-small" placeholder="Amount (e.g. 15000)" required>
+                </div>
+                <div class="col-6">
+                  <input type="date" id="payDateVal" class="form-control custom-luxury-input text-small" required value="2026-05-21">
+                </div>
+              </div>
+              <div class="input-group mt-2">
+                <input type="file" id="payFileProof" class="form-control" accept="image/*" required>
+                <button class="gold-btn btn px-4 text-small" onclick="submitReceiptMock()">Submit proof</button>
+              </div>
+              
+              <div class="alert alert-success mt-3 d-none" id="paymentMessageOk">
+                <i class="bi bi-check-circle-fill me-2"></i> Transfer screenshot added. Finance officer auditing.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==================== ADMINISTRATOR GENERAL SYSTEM DASHBOARD ==================== -->
+      <div id="adminDashboardMasterPanel" class="d-none">
+        
+        <h2 class="fw-bold fs-3 mb-1 font-display">Global Migration Operations Hub</h2>
+        <p class="text-muted small mb-4">Analyze placements velocity, update applicant statuses, and audit finance sheets.</p>
+
+        <!-- CRM General Numbers Metric row -->
+        <div class="row g-3 mb-5">
+          <div class="col-sm-6 col-lg-3">
+            <div class="glass-luxury-card metric-bubble-card p-4 bg-white">
+              <span class="small text-muted d-block fw-semibold font-accent uppercase">Active Pipeline</span>
+              <h3 class="fw-bold mt-1 mb-0" id="statAdminTotalApps">0</h3>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="glass-luxury-card metric-bubble-card p-4 bg-white" style="border-left-color: #25D366;">
+              <span class="small text-muted d-block fw-semibold font-accent uppercase">Approved Visas</span>
+              <h3 class="fw-bold mt-1 mb-0" id="statAdminApproved">0</h3>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="glass-luxury-card metric-bubble-card p-4 bg-white" style="border-left-color: #3B82F6;">
+              <span class="small text-muted d-block fw-semibold font-accent uppercase">Verified payments</span>
+              <h3 class="fw-bold mt-1 mb-0" id="statAdminPayments">PHP 0</h3>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="glass-luxury-card metric-bubble-card p-4 bg-white" style="border-left-color: #6366F1;">
+              <span class="small text-muted d-block fw-semibold font-accent uppercase">Registrations Pool</span>
+              <h3 class="fw-bold mt-1 mb-0" id="statAdminUsers">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Searchable Applicants Matrix lists -->
+        <div class="glass-luxury-card p-4 bg-white">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <h4 class="fw-bold mb-0">Applicant CRM Files Master Table</h4>
+            <!-- Filtering options -->
+            <div class="d-flex gap-2">
+              <input type="text" id="adminSearchInput" class="form-control custom-luxury-input" placeholder="Search applicant by name or code..." style="max-width:240px;">
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle border text-center font-accent small" id="adminApplicationsTable">
+              <thead class="table-dark">
+                <tr>
+                  <th scope="col" class="text-start ps-3">Applicant Name</th>
+                  <th scope="col">Tracking Code</th>
+                  <th scope="col">Destination</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Active Step</th>
+                  <th scope="col">Lodgement Date</th>
+                  <th scope="col" class="text-end pe-3">Actions Control</th>
+                </tr>
+              </thead>
+              <tbody id="adminApplicationTableBody">
+                <!-- Data populated dynamically via JS admin lookup -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- General Notification center tab -->
+      <div id="genericNotificationMasterPanel" class="d-none">
+        <h2 class="fw-bold fs-3 mb-2 font-display">Notification Center Updates</h2>
+        <p class="text-muted small mb-4">System advisory notifications, passport expiry checks, and billing alerts.</p>
+        
+        <div class="glass-luxury-card p-4 bg-white" id="notificationsStackBody">
+          <!-- Populated from mock details -->
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Interactive Admin Case File Edit Drawer Modal -->
+  <div class="modal fade" id="adminUpdateUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-luxury-card p-4 border-0">
+        <div class="modal-header border-0 pb-0 justify-content-between align-items-center">
+          <h4 class="modal-title fw-bold" id="adminModalUserNameLabel">Edit File: Applicant</h4>
+          <button type="button" class="btn-close shadow-none border-0" data-bs-dismiss="modal"></button>
+        </div>
+        
+        <div class="modal-body py-4 small text-start">
+          <p class="text-muted mb-4 small">Update tracking status metrics, adjust active step numbers, or append auditor remarks.</p>
+
+          <input type="hidden" id="editModalAppIndexId">
+
+          <!-- Dynamic Status options -->
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Executive Tracking Status</label>
+            <select class="form-select custom-luxury-input" id="editModalStatusSelector">
+              <option value="Pending">Pending Evaluation</option>
+              <option value="Reviewing">Reviewing Credentials</option>
+              <option value="Documentation">Documentation Processing</option>
+              <option value="Visa Approved">Visa Approved (Endorsed)</option>
+              <option value="Completed">Completed Deployment</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+
+          <!-- Stepper limits -->
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label class="form-label small fw-bold">Active Stepper Node</label>
+              <select class="form-select custom-luxury-input" id="editModalStepNodeSelector">
+                <option value="1">Step 1: Submission / Profile</option>
+                <option value="2">Step 2: Educational Vetting</option>
+                <option value="3">Step 3: Sponsor Lock</option>
+                <option value="4">Step 4: Visa Imprinting</option>
+                <option value="5">Step 5: Pre-Departure Briefing</option>
+              </select>
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label small fw-bold">Active Step Title</label>
+              <input type="text" class="form-control custom-luxury-input" id="editModalStepNodeTitleField" placeholder="e.g. Document Processing">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Step Logs / Officer Description</label>
+            <textarea class="form-control custom-luxury-input" id="editModalStepDescField" rows="3" placeholder="Provide description..."></textarea>
+          </div>
+
+          <!-- Uploaded Payments Audit List inside modal -->
+          <div class="mb-3 p-3 bg-light rounded border text-start">
+            <h6 class="fw-bold mb-2 text-primary-navy"><i class="bi bi-wallet2 me-1"></i> Audit Submitted Bank Transfers</h6>
+            <div id="modalSubmittedPaymentsList">
+              <span class="small text-muted">No payments associated with this application.</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer border-0 p-0 d-grid gap-2">
+          <button type="button" class="gold-btn btn" onclick="adminCommitFileUpdates()">
+            Commit File Updates <i class="bi bi-patch-check ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../app.js"></script>
+
+  <script>
+    let activeUserSession = null;
+
+    // Secure Login Guards on dashboard first load
+    document.addEventListener('DOMContentLoaded', () => {
+      activeUserSession = getLoggedInUser();
+      
+      if (!activeUserSession) {
+        // Safe redirect to login
+        window.location.href = '../login.html';
+        return;
+      }
+
+      // Populate layouts welcome elements
+      jQuery('#currentUserNameField').text(activeUserSession.name);
+      jQuery('#sidebarRoleLabelText').text(activeUserSession.role === 'admin' ? 'Operations Center' : activeUserSession.name);
+      jQuery('#sidebarMailLabelText').text(activeUserSession.email);
+
+      // Render corresponding Dashboard Layout
+      if (activeUserSession.role === 'admin') {
+        renderAdminDashboard();
+      } else {
+        renderClientDashboard();
+      }
+
+      renderGlobalNotifications();
+    });
+
+    // Sign out trigger
+    jQuery('#memberLogoutTrigger').on('click', function(e) {
+      e.preventDefault();
+      mockLogout();
+    });
+
+    // Tab Switching controls
+    function showDashboardTab(tabName) {
+      jQuery('#clientDashboardMasterPanel, #adminDashboardMasterPanel, #genericNotificationMasterPanel').addClass('d-none');
+      jQuery('.sidebar-nav-item').removeClass('active');
+
+      if (tabName === 'overview') {
+        if (activeUserSession.role === 'admin') {
+          jQuery('#adminDashboardMasterPanel').removeClass('d-none');
+        } else {
+          jQuery('#clientDashboardMasterPanel').removeClass('d-none');
+        }
+        // Set active tab on sidebar
+        jQuery('.sidebar-nav-item:nth-child(1)').addClass('active');
+      } else if (tabName === 'notifications') {
+        jQuery('#genericNotificationMasterPanel').removeClass('d-none');
+        jQuery('.sidebar-nav-item:nth-child(4)').addClass('active');
+        
+        // Remove badge mark
+        jQuery('#sidebarNotifBadge').addClass('d-none');
+      } else if (tabName === 'applications') {
+        // Redir or manage inline
+        if (activeUserSession.role === 'client') {
+          jQuery('#clientDashboardMasterPanel').removeClass('d-none');
+          jQuery('.sidebar-nav-item:nth-child(2)').addClass('active');
+        } else {
+          // Admin apps
+          jQuery('#adminDashboardMasterPanel').removeClass('d-none');
+          jQuery('.sidebar-nav-item:nth-child(2)').addClass('active');
+        }
+      } else if (tabName === 'payments') {
+        if (activeUserSession.role === 'client') {
+          jQuery('#clientDashboardMasterPanel').removeClass('d-none');
+          window.scrollTo({ top: 300, behavior: 'smooth' });
+        } else {
+          jQuery('#adminDashboardMasterPanel').removeClass('d-none');
+        }
+        jQuery('.sidebar-nav-item:nth-child(3)').addClass('active');
+      }
+    }
+
+    // ==================== RENDERING LOGIC CLIENT ====================
+    function renderClientDashboard() {
+      jQuery('#clientDashboardMasterPanel').removeClass('d-none');
+      
+      const apps = JSON.parse(localStorage.getItem('gt_applications') || '[]');
+      const clientApp = apps.find(a => a.user_id === activeUserSession.id);
+      
+      if (!clientApp) return;
+
+      // Populate text boundaries
+      jQuery('#clientActiveCountryBadge').text(clientApp.country);
+      jQuery('#clientActiveJobText').text(clientApp.job_id ? getJobName(clientApp.job_id) : 'General Placement Vetting');
+      jQuery('#clientTrackingCodeVal').text(clientApp.tracking_number);
+      
+      const statusBadge = jQuery('#clientActiveStatusBadge');
+      statusBadge.text(clientApp.status).removeClass().addClass('badge');
+      if (clientApp.status === 'Pending') statusBadge.addClass('badge-status-pending');
+      else if (clientApp.status === 'Reviewing') statusBadge.addClass('badge-status-reviewing');
+      else if (clientApp.status === 'Documentation') statusBadge.addClass('badge-status-doc');
+      else if (clientApp.status === 'Visa Approved') statusBadge.addClass('badge-status-approved');
+      else if (clientApp.status === 'Rejected') statusBadge.addClass('badge-status-rejected');
+      else statusBadge.addClass('bg-success');
+
+      // Update active node circle states
+      updateClientStepCircles(clientApp.current_step);
+
+      // Render Step Info Message Box
+      jQuery('#clientStepHeaderVal').text(`${clientApp.current_step}. ${clientApp.step_name}`);
+      jQuery('#clientStepDescVal').text(clientApp.step_description);
+
+      // Calculate Payment Totals
+      let verifiedSum = 0;
+      let pendingSum = 0;
+      clientApp.payments = clientApp.payments || [];
+      clientApp.payments.forEach(p => {
+        if (p.status === 'Verified') verifiedSum += p.amount;
+        else if (p.status === 'Unverified') pendingSum += p.amount;
+      });
+
+      jQuery('#clientVerifiedPaymentsSum').text(`PHP ${verifiedSum.toLocaleString()}`);
+      jQuery('#clientPendingPaymentsSum').text(`PHP ${pendingSum.toLocaleString()}`);
+    }
+
+    function getJobName(id) {
+      const jArray = [
+        { id: 1, name: 'Registered General Nurse' },
+        { id: 2, name: 'Heavy Equipment Operator' },
+        { id: 3, name: 'Hospitality Guest Relations' },
+        { id: 4, name: 'Structural Welder' },
+        { id: 5, name: 'Systems Administrator' }
+      ];
+      const match = jArray.find(j => j.id === id);
+      return match ? match.name : 'Vetted Placement';
+    }
+
+    function updateClientStepCircles(currentStep) {
+      for (let i = 1; i <= 5; i++) {
+        const node = jQuery(`#stepNodeId${i}`);
+        node.removeClass('active completed');
+        if (i < currentStep) {
+          node.addClass('completed');
+        } else if (i === currentStep) {
+          node.addClass('active');
+        }
+      }
+    }
+
+    // Submit Client Receipt Screenshot Mockup
+    function submitReceiptMock() {
+      const amt = parseFloat(jQuery('#payAmountVal').val().trim() || '0');
+      const date = jQuery('#payDateVal').val();
+      
+      if (amt <= 0 || !date) {
+        alert("Enter valid payment amount values.");
+        return;
+      }
+
+      const apps = JSON.parse(localStorage.getItem('gt_applications') || '[]');
+      const appIdx = apps.findIndex(a => a.user_id === activeUserSession.id);
+
+      if (appIdx === -1) return;
+
+      // Construct a mockup receipt log
+      const newPay = {
+        id: Date.now(),
+        amount: amt,
+        date: date,
+        proof: 'proof_custom.jpg',
+        status: 'Unverified'
+      };
+
+      apps[appIdx].payments = apps[appIdx].payments || [];
+      apps[appIdx].payments.push(newPay);
+
+      localStorage.setItem('gt_applications', JSON.stringify(apps));
+      
+      jQuery('#paymentMessageOk').removeClass('d-none');
+      jQuery('#payAmountVal').val('');
+      
+      renderClientDashboard();
+    }
+
+    // Aux documentary upload mock alert
+    function triggerAuxUploadMock() {
+      const fileIn = document.getElementById('auxUploadFileInput');
+      if (fileIn.files.length === 0) {
+        alert("Please pick a file prior to applying upload.");
+        return;
+      }
+      alert("Auxiliary documents have been uploaded in the system archive. Vetting queued successfully.");
+      fileIn.value = '';
+    }
+
+
+    // ==================== RENDERING LOGIC ADMINISTRATOR CRM ====================
+    function renderAdminDashboard() {
+      jQuery('#adminDashboardMasterPanel').removeClass('d-none');
+      
+      // Update sidebar menu titles for CRM layout
+      jQuery('#sidebarMenuAction1').html('<i class="bi bi-people me-3"></i> Clients Pipeline');
+      jQuery('#sidebarMenuAction2').html('<i class="bi bi-bank me-3"></i> Cash Auditor');
+
+      const apps = JSON.parse(localStorage.getItem('gt_applications') || '[]');
+      const users = JSON.parse(localStorage.getItem('gt_users') || '[]');
+
+      // 1. Calculate General Metric statistics
+      const clientCount = users.filter(u => u.role === 'client').length;
+      jQuery('#statAdminTotalApps').text(apps.length);
+      jQuery('#statAdminApproved').text(apps.filter(a => a.status === 'Visa Approved').length);
+      jQuery('#statAdminUsers').text(clientCount);
+
+      let totalVerifiedPayments = 0;
+      apps.forEach(a => {
+        a.payments = a.payments || [];
+        a.payments.forEach(p => {
+          if (p.status === 'Verified') totalVerifiedPayments += p.amount;
+        });
+      });
+      jQuery('#statAdminPayments').text(`PHP ${totalVerifiedPayments.toLocaleString()}`);
+
+      // 2. Render Applications master table rows
+      renderApplicationsTableCells(apps);
+    }
+
+    function renderApplicationsTableCells(appArray) {
+      let trHtml = '';
+      const users = JSON.parse(localStorage.getItem('gt_users') || '[]');
+
+      if (appArray.length === 0) {
+        trHtml = `<tr><td colspan="7" class="text-center text-muted py-4">No active pipeline records matching filters.</td></tr>`;
+      } else {
+        appArray.forEach(app => {
+          const userObj = users.find(u => u.id === app.user_id) || { name: 'Unknown Client', email: '' };
+          
+          let statusClass = 'badge-status-pending';
+          if (app.status === 'Reviewing') statusClass = 'badge-status-reviewing';
+          else if (app.status === 'Documentation') statusClass = 'badge-status-doc';
+          else if (app.status === 'Visa Approved') statusClass = 'badge-status-approved';
+          else if (app.status === 'Rejected') statusClass = 'badge-status-rejected';
+
+          trHtml += `
+            <tr>
+              <td class="text-start ps-3 fw-bold">
+                <div class="d-flex flex-column">
+                  <span>${userObj.name}</span>
+                  <span class="text-xs text-muted font-sans">${userObj.email}</span>
+                </div>
+              </td>
+              <td class="fw-bold font-mono text-secondary-royal">${app.tracking_number}</td>
+              <td><span class="badge bg-light text-dark font-accent">${app.country}</span></td>
+              <td><span class="badge ${statusClass}">${app.status}</span></td>
+              <td><span class="badge bg-warning text-dark">Stage ${app.current_step}</span></td>
+              <td class="small text-muted">${app.submission_date || '2026-05-10'}</td>
+              <td class="text-end pe-3">
+                <button class="gold-btn btn btn-sm py-1 px-3 fs-7" onclick="openAdminEditDialog('${app.tracking_number}')">
+                  <i class="bi bi-pencil-square"></i> Edit Case
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      jQuery('#adminApplicationTableBody').html(trHtml);
+    }
+
+    // Modal Edit Popup trigger for Admin
+    function openAdminEditDialog(trackingNo) {
+      const apps = JSON.parse(localStorage.getItem('gt_applications') || '[]');
+      const matchIdx = apps.findIndex(a => a.tracking_number === trackingNo);
+      
+      if (matchIdx === -1) return;
+      const app = apps[matchIdx];
+      
+      const users = JSON.parse(localStorage.getItem('gt_users') || '[]');
+      const userObj = users.find(u => u.id === app.user_id) || { name: 'Applicant' };
+
+      jQuery('#editModalAppIndexId').val(matchIdx);
+      jQuery('#adminModalUserNameLabel').text(`Edit Files: ${userObj.name} (${app.tracking_number})`);
+      jQuery('#editModalStatusSelector').val(app.status);
+      jQuery('#editModalStepNodeSelector').val(app.current_step);
+      jQuery('#editModalStepNodeTitleField').val(app.step_name);
+      jQuery('#editModalStepDescField').val(app.step_description);
+
+      // Render Payments Audit listings in Admin view
+      let payLiHtml = '';
+      app.payments = app.payments || [];
+      
+      if (app.payments.length === 0) {
+        payLiHtml = `<div class="p-2 border rounded bg-white small text-muted text-center">No payment screenshot uploaded.</div>`;
+      } else {
+        app.payments.forEach(pay => {
+          let payBadge = 'badge bg-warning';
+          if (pay.status === 'Verified') payBadge = 'badge bg-success';
+          if (pay.status === 'Rejected') payBadge = 'badge bg-danger';
+
+          payLiHtml += `
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded bg-white">
+              <div>
+                <span class="small d-block"><strong>Amt: PHP ${pay.amount.toLocaleString()}</strong></span>
+                <span style="font-size: 10px; color: #aaa;">Date: ${pay.date}</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="${payBadge}">${pay.status}</span>
+                ${pay.status === 'Unverified' ? `
+                  <button class="btn btn-xs btn-success py-1 px-2 font-accent text-xs" onclick="auditAdminPaymentMock(${matchIdx}, ${pay.id}, 'Verified')">Verify</button>
+                  <button class="btn btn-xs btn-danger py-1 px-2 font-accent text-xs" onclick="auditAdminPaymentMock(${matchIdx}, ${pay.id}, 'Rejected')">Reject</button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      jQuery('#modalSubmittedPaymentsList').html(payLiHtml);
+
+      const updateModal = new bootstrap.Modal(document.getElementById('adminUpdateUserModal'));
+      updateModal.show();
+    }
+
+    // Admin Commit Changes
+    function adminCommitFileUpdates() {
+      const idx = parseInt(jQuery('#editModalAppIndexId').val(), 10);
+      const apps = JSON.parse(localStorage.getItem('gt_applications') || '[]');
+
+      if (isNaN(idx) || idx >= apps.length) return;
+
+      apps[idx].status = jQuery('#editModalStatusSelector').val();
+      apps[idx].current_step = parseInt(jQuery('#editModalStepNodeSelector').val(), 10);
+      apps[idx].step_name = jQuery('#editModalStepNodeTitleField').val().trim();
+      apps[idx].step_description = jQuery('#editModalStepDescField').val().trim();
+
+      localStorage.setItem('gt_applications', JSON.stringify(apps));
+      
+      // Dismis modal
+      bootstrap.Modal.getInstance(document.getElementById('adminUpdateUserModal')).hide();
+      
+      // Rerender layouts
+      renderAdminDashboard();
+    }
+
+    // Direct Auditing action triggers for Admin
+    function auditAdminPaymentMock(appIdx, paymentId, targetStatus) {
+      const apps = JSON.parse(localStorage.getItem('gt_applications') || '[]');
+      const paymentIndex = apps[appIdx].payments.findIndex(p => p.id === paymentId);
+
+      if (paymentIndex === -1) return;
+
+      apps[appIdx].payments[paymentIndex].status = targetStatus;
+
+      // Also adjust active tracker status to reflect documentation bounds if payment wasverified
+      if (targetStatus === 'Verified') {
+        apps[appIdx].status = 'Documentation';
+        apps[appIdx].current_step = 2;
+        apps[appIdx].step_name = 'Document Processing';
+        apps[appIdx].step_description = 'Bank remittance cleared. Educational transcript parsing initiated with POEA and DFA.';
+      }
+
+      localStorage.setItem('gt_applications', JSON.stringify(apps));
+
+      // Refresh Dialog Inner components
+      openAdminEditDialog(apps[appIdx].tracking_number);
+    }
+
+    // Admin Search filter logic
+    jQuery('#adminSearchInput').on('input', function() {
+      const query = jQuery(this).val().toLowerCase().trim();
+      const apps = JSON.parse(localStorage.getItem('gt_applications') || '[]');
+      const users = JSON.parse(localStorage.getItem('gt_users') || '[]');
+
+      const filtered = apps.filter(app => {
+        const u = users.find(user => user.id === app.user_id) || { name: '', email: '' };
+        return app.tracking_number.toLowerCase().includes(query) || 
+               u.name.toLowerCase().includes(query) || 
+               u.email.toLowerCase().includes(query) ||
+               app.country.toLowerCase().includes(query);
+      });
+
+      renderApplicationsTableCells(filtered);
+    });
+
+
+    // ==================== GLOBAL ALERTS & NOTIFICATIONS ====================
+    function renderGlobalNotifications() {
+      const user = getLoggedInUser();
+      const notifArea = jQuery('#notificationsStackBody');
+      
+      let baseNotifs = [
+        { title: 'Welcome Registered Core Member', msg: 'Your secure credentials have launched properly in other system caches.', date: 'May 21, 2026', type: 'system' }
+      ];
+
+      if (user && user.role === 'client') {
+        baseNotifs.push({ title: 'Officer Profile Screening Queue Active', msg: 'General document validation procedures are pending verification auditor approval.', date: 'May 21, 2026', type: 'evaluation' });
+        jQuery('#sidebarNotifBadge').removeClass('d-none');
+      } else {
+        baseNotifs.push({ title: 'New Multi-Step App Submission Notification', msg: 'System logs indicate user Juan Dela Cruz added updated bank receipts files.', date: 'May 21, 2026', type: 'action' });
+        jQuery('#sidebarNotifBadge').removeClass('d-none');
+      }
+
+      let notifHtml = '';
+      baseNotifs.forEach(n => {
+        notifHtml += `
+          <div class="p-3 border rounded bg-light mb-3 d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="fw-bold mb-1 text-primary-navy"><span class="badge bg-warning text-dark me-2">Advisory</span>${n.title}</h6>
+              <p class="mb-0 small text-muted">${n.msg}</p>
+            </div>
+            <span class="small text-muted font-mono" style="font-size:11px;">${n.date}</span>
+          </div>
+        `;
+      });
+
+      notifArea.html(notifHtml);
+    }
+  </script>
+</body>
+</html>
